@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  /* Premium Dark Canvas Foundation */
+  --color-canvas-bg: #0e1017;
+  /* Slightly richer dark to let shadows breathe */
+  --color-panel-bg: rgba(20, 22, 33, 0.65);
+
+  /* Absolute Action Uniformity */
+  --color-action-accent: #6366f1;
+  --color-action-hover: #4f46e5;
+  --color-action-active: #4338ca;
+
+  /* Skeuomorphic Glass Specs (Depth + Lighting) */
+  --backdrop-blur-premium: blur(20px);
+
+  /* Panel: Outer shadow for lift, top inset white for light, bottom inset black for bevel */
+  --box-shadow-skeuo-panel:
+    0 16px 40px -8px rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.4);
+
+  /* Button: Puffy tactile feel with a strong top highlight */
+  --box-shadow-skeuo-btn:
+    0 6px 12px -2px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+
+  /* Button Active: Pushed-in state */
+  --box-shadow-skeuo-btn-active:
+    0 1px 2px rgba(0, 0, 0, 0.6),
+    inset 0 3px 6px rgba(0, 0, 0, 0.4),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.1);
+
+  /* Premium Easing Functions */
+  --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Base Body Application (Optional: adds a subtle noise/gradient to the background) */
+body {
+  background-color: var(--color-canvas-bg);
+  background-image: radial-gradient(circle at 50% 0%, rgba(30, 33, 48, 1) 0%, rgba(14, 16, 23, 1) 80%);
+}
+
+/* Premium Skeuomorphic Glass Panel */
+.glass-panel {
+  background: var(--color-panel-bg);
+  backdrop-filter: var(--backdrop-blur-premium);
+  -webkit-backdrop-filter: var(--backdrop-blur-premium);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  /* Softer border, relying more on inset shadow */
+  box-shadow: var(--box-shadow-skeuo-panel);
+  border-radius: 16px;
+
+  /* Smooth entry animation */
+  animation: floatIn 0.8s var(--ease-smooth) forwards;
+  transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+}
+
+.glass-panel:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.7),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Tactile Skeuomorphic Button */
+.btn-primary {
+  /* Using a subtle gradient to give a 3D cylindrical/convex feel */
+  background: linear-gradient(180deg, #7477f3 0%, var(--color-action-accent) 100%);
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  /* Sinks the text into the physical button */
+  border: none;
+  /* Removed border to let shadows do the work */
+  box-shadow: var(--box-shadow-skeuo-btn);
+  transition: all 0.3s var(--ease-spring);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover State: Slight lift and glow */
+.btn-primary:hover {
+  background: linear-gradient(180deg, #8184f5 0%, var(--color-action-hover) 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 16px -2px rgba(99, 102, 241, 0.4),
+    /* Colored outer glow */
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Active State: Deep, satisfying physical press */
+.btn-primary:active {
+  background: var(--color-action-active);
+  transform: translateY(2px);
+  box-shadow: var(--box-shadow-skeuo-btn-active);
+  transition: all 0.1s ease-out;
+  /* Snap down quickly */
+}
+
+/* Zero-Jank Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  border: 2px solid var(--color-canvas-bg);
+  /* Adds padding inside the track */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Premium Entry Keyframe */
+@keyframes floatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
